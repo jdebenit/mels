@@ -3,7 +3,7 @@ export const SKILL_CATEGORIES = [
         id: 'atleticas',
         name: 'ATLÉTICAS',
         description: 'Capacidad física del personaje: levantar pesos, saltar, trepar o nadar.',
-        specializations: ['Correr', 'Fuerza bruta', 'Lanzar', 'Montar', 'Nadar', 'Resistir', 'Saltar', 'Trepar']
+        specializations: ['Correr', 'Proeza de fuerza', 'Lanzar', 'Montar', 'Nadar', 'Aguante', 'Saltar', 'Trepar']
     },
     {
         id: 'chapuzas',
@@ -15,7 +15,7 @@ export const SKILL_CATEGORIES = [
         id: 'combate',
         name: 'COMBATE',
         description: 'Capacidad para atacar y defenderse de oponentes, manteniendo la frialdad.',
-        specializations: ['Arma corta', 'Armas largas', 'Escopetas', 'Frialdad', 'Esquiva', 'Armas C/C', 'Pelea']
+        specializations: ['Arma corta', 'Armas largas', 'Escopetas', 'Frialdad', 'Esquiva', 'Armas C/C', 'Pelea', 'Táctica']
     },
     {
         id: 'conducir',
@@ -27,7 +27,7 @@ export const SKILL_CATEGORIES = [
         id: 'cultura',
         name: 'CULTURA',
         description: 'Conocimientos generales o avanzados a través de estudios y cultura media.',
-        specializations: ['Economía', 'Historia', 'Leyes', 'Medicina', 'Navegar', 'Pilotar', 'Ocultismo']
+        specializations: ['Economía', 'Historia', 'Leyes', 'Medicina', 'Navegar', 'Pilotar', 'Ocultismo', 'Idiomas']
     },
     {
         id: 'infiltracion',
@@ -40,7 +40,7 @@ export const SKILL_CATEGORIES = [
         id: 'influencia',
         name: 'INFLUENCIA',
         description: 'Magnetismo personal y entrenamiento para influir en otros.',
-        specializations: ['Charlatanería', 'Convencer', 'Etiqueta', 'Intimidar', 'Liderazgo', 'Regatear', 'Seducir', 'Vida Social']
+        specializations: ['Charlatanería', 'Convencer', 'Etiqueta', 'Intimidar', 'Liderazgo', 'Regatear', 'Seducir', 'Posición Social']
     },
     {
         id: 'informatica',
@@ -58,7 +58,7 @@ export const SKILL_CATEGORIES = [
         id: 'juegos_de_azar',
         name: 'JUEGOS DE AZAR',
         description: 'Sangre fría y capacidad para ganar o engañar en apuestas.',
-        specializations: ['Cartas', 'Casino', 'Dados', 'Tablero', 'Trampas']
+        specializations: ['Apuestas', 'Cartas', 'Casino', 'Trampas']
     },
     {
         id: 'picaresca',

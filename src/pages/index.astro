@@ -1,234 +1,97 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { sitePath } from "../components/site/collections";
 ---
+<Layout title="MUTANT3S Fifth Protocol | Mutantes en la Sombra" description="El juego de rol de espionaje, conspiración y poderes mutantes de Suseya Ediciones. Descubre MUTANT3S Fifth Protocol y prepara tu próxima partida.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Mutantes en la Sombra / Tercera edición</p>
+      <img class="protocol-logo" src={sitePath('/Mutant3s-fiht-protocol.png')} alt="" width="605" height="215" fetchpriority="high" />
+      <h1 id="hero-title">MUTANT3S <span>Fifth Protocol</span></h1>
+      <p class="hero-line">Espionaje. Conspiración. Poderes mutantes.</p>
+      <p class="lead">Un juego de rol en el que cada misión pone a prueba tus capacidades y tus lealtades. Descubre el mundo de Mutantes en la Sombra, conoce a sus organizaciones y prepara tu próxima operación.</p>
+      <div class="button-row">
+        <a class="btn" href={sitePath('/universo/premisa/')}>Descubre el juego <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-secondary" href={sitePath('/sistema/bases-del-sistema/')}>Cómo se juega</a>
+      </div>
+      <a class="editorial-link" href="https://suseyaediciones.com/">Un juego de Suseya Ediciones ↗</a>
+    </div>
+    <figure class="hero-cover">
+      <div class="cover-frame">
+        <img src={sitePath('/mutantes-en-la-sombra.webp')} alt="Cubierta de MUTANT3S Fifth Protocol, tercera edición de Mutantes en la Sombra" width="1200" height="1697" decoding="async" />
+      </div>
+      <figcaption>Manual de juego / MUTANT3S Fifth Protocol</figcaption>
+    </figure>
+  </section>
 
-<Layout title="MELS // BIENVENIDO">
-	<div class="hero">
-		<div class="logo-container">
-			<img
-				src={import.meta.env.BASE_URL === "/"
-					? "/mutantes-en-la-sombra.png"
-					: import.meta.env.BASE_URL + "/mutantes-en-la-sombra.png"}
-				alt="Mutantes en la Sombra"
-				class="main-logo"
-			/>
-			<div class="scan-line"></div>
-		</div>
+  <section class="start-section" aria-labelledby="empezar">
+    <header class="home-section-heading">
+      <p class="eyebrow">Elige tu punto de entrada</p>
+      <h2 id="empezar">Prepara tu primera operación</h2>
+    </header>
+    <div class="entries-grid">
+      <a class="entry-card" href={sitePath('/universo/el-fenomeno-m/')}>
+        <span class="eyebrow">01 / Ambientación</span>
+        <h3>Descubre el Fenómeno M</h3>
+        <p>Acércate a la premisa del juego y a lo que significa vivir con capacidades mutantes.</p>
+        <span class="card-action">Entrar en el universo <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="entry-card" href={sitePath('/facciones/')}>
+        <span class="eyebrow">02 / Lealtades</span>
+        <h3>Conoce a las organizaciones</h3>
+        <p>Explora las facciones de la ambientación y el lugar que puede ocupar tu personaje entre ellas.</p>
+        <span class="card-action">Consultar facciones <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="entry-card" href={sitePath('/recursos/hojas-de-personaje/')}>
+        <span class="eyebrow">03 / En la mesa</span>
+        <h3>Prepara tu hoja de personaje</h3>
+        <p>Accede a la ficha disponible y ten a mano los recursos que necesitas durante la partida.</p>
+        <span class="card-action">Ver la ficha <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
 
-		<div class="protocol-badge">
-			<img
-				src={import.meta.env.BASE_URL === "/"
-					? "/Mutant3s-fiht-protocol.png"
-					: import.meta.env.BASE_URL + "/Mutant3s-fiht-protocol.png"}
-				alt="Fight Protocol"
-			/>
-			<p>
-				STATUS: <span style="color: var(--color-accent)"
-					>OPERATIONAL</span
-				>
-			</p>
-		</div>
-
-		<div class="intro-panel panel">
-			<h2>&gt; RECOVERY_PROTOCOL: MELS_3ED</h2>
-			<div class="intro-text">
-				<p>
-					Bienvenido al portal oficial de <strong
-						>Mutantes en la Sombra: Tercera Edición</strong
-					>.
-				</p>
-				<p>
-					Estás accediendo a la base de datos central de un mundo al
-					borde del colapso, donde la Variable M ha cambiado las
-					reglas del juego para siempre.
-				</p>
-				<p>
-					Este es un juego de rol de espionaje, conspiración y poderes
-					mutantes, donde la supervivencia es el único objetivo real y
-					la verdad es el activo más escaso.
-				</p>
-			</div>
-
-			<div class="terminal-footer">
-				<p>> ACCESO PÚBLICO HABILITADO</p>
-				<p>> EXPLORA LAS SECCIONES SUPERIORES PARA COMENZAR</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="decorations">
-		<div class="corner top-left"></div>
-		<div class="corner top-right"></div>
-		<div class="corner bottom-left"></div>
-		<div class="corner bottom-right"></div>
-	</div>
-
-	<style>
-		.hero {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 2rem;
-			justify-items: center;
-			text-align: center;
-			margin-top: 100px; /* Increased to clear the fixed nav */
-			animation: fadeIn 1s ease-out;
-			position: relative; /* Added to be the anchor for the badge */
-		}
-
-		.logo-container {
-			position: relative;
-			max-width: 600px;
-			width: 100%;
-			filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.3));
-		}
-
-		.main-logo {
-			width: 100%;
-			height: auto;
-		}
-
-		.scan-line {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 2px;
-			background: var(--color-accent);
-			box-shadow: 0 0 10px var(--color-accent);
-			animation: scan 3s linear infinite;
-			opacity: 0.7;
-		}
-
-		.protocol-badge {
-			position: absolute;
-			top: -20px; /* Positioned relative to the hero top */
-			right: 0;
-			width: 140px;
-			text-align: center;
-			font-size: 0.8rem;
-			opacity: 0.8;
-			transform: rotate(5deg);
-			z-index: 10;
-		}
-
-		.protocol-badge img {
-			width: 100%;
-			filter: sepia(100%) hue-rotate(50deg) saturate(300%) contrast(1.2);
-		}
-
-		.intro-panel {
-			max-width: 650px;
-			width: 100%;
-			margin-top: 2rem;
-			background: rgba(0, 0, 0, 0.8);
-			border: 1px solid var(--color-accent);
-			padding: 2rem;
-			text-align: left;
-			font-family: var(--font-mono);
-		}
-
-		.intro-panel h2 {
-			color: var(--color-accent);
-			font-size: 1.2rem;
-			margin-bottom: 1.5rem;
-			border-bottom: 1px solid var(--color-accent);
-			padding-bottom: 0.5rem;
-		}
-
-		.intro-text p {
-			color: #ccc;
-			line-height: 1.6;
-			margin-bottom: 1rem;
-		}
-
-		.terminal-footer {
-			margin-top: 2rem;
-			font-size: 0.8rem;
-			color: var(--color-secondary);
-			opacity: 0.8;
-		}
-
-		@keyframes scan {
-			0% {
-				top: 0;
-				opacity: 0;
-			}
-			10% {
-				opacity: 1;
-			}
-			90% {
-				opacity: 1;
-			}
-			100% {
-				top: 100%;
-				opacity: 0;
-			}
-		}
-
-		@keyframes fadeIn {
-			from {
-				opacity: 0;
-				transform: translateY(20px);
-			}
-			to {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		}
-
-		.decorations {
-			position: fixed;
-			top: 80px; /* Adjusted to clear navigation bar */
-			left: 20px;
-			right: 20px;
-			bottom: 40px;
-			pointer-events: none;
-			z-index: 50;
-		}
-
-		.corner {
-			position: absolute;
-			width: 50px;
-			height: 50px;
-			border: 2px solid var(--color-accent);
-		}
-
-		.top-left {
-			top: 0;
-			left: 0;
-			border-right: none;
-			border-bottom: none;
-		}
-		.top-right {
-			top: 0;
-			right: 0;
-			border-left: none;
-			border-bottom: none;
-		}
-		.bottom-left {
-			bottom: 0;
-			left: 0;
-			border-right: none;
-			border-top: none;
-		}
-		.bottom-right {
-			bottom: 0;
-			right: 0;
-			border-left: none;
-			border-top: none;
-		}
-
-		@media (max-width: 768px) {
-			.protocol-badge {
-				position: relative;
-				top: auto;
-				right: auto;
-				margin-bottom: 2rem;
-				transform: none;
-			}
-			.decorations {
-				display: none;
-			}
-		}
-	</style>
+  <section class="archive-section" aria-labelledby="explorar-archivo">
+    <div>
+      <p class="eyebrow">El archivo está abierto</p>
+      <h2 id="explorar-archivo">El mundo detrás de la misión</h2>
+      <p class="lead">La historia del Fenómeno M y las operaciones del manual ayudan a comprender lo que está en juego. Consulta los dossiers y elige qué información llevar a tu mesa.</p>
+    </div>
+    <div class="archive-links">
+      <a href={sitePath('/historia/')}><span>Historia y cronología</span><span aria-hidden="true">↗</span></a>
+      <a href={sitePath('/operaciones/')}><span>Operaciones y archivos</span><span aria-hidden="true">↗</span></a>
+      <a href={sitePath('/recursos/descargas/')}><span>Descargas y recursos</span><span aria-hidden="true">↗</span></a>
+      <a href="https://suseyaediciones.com/orden-de-los-suseyos/"><span>Comunidad de Suseya</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, .7fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding: 2rem 0 4rem; }
+  .hero-copy { max-width: 670px; }
+  .protocol-logo { display: block; width: min(100%, 330px); margin-block: 1.3rem 1rem; }
+  .hero h1 { font-size: clamp(2.4rem, 5.3vw, 4rem); line-height: 1.06; letter-spacing: -.035em; margin-bottom: 1rem; }
+  .hero h1 span { display: block; color: var(--color-accent); font-weight: 500; }
+  .hero-line { color: var(--color-secondary); font-family: var(--font-mono); font-size: .86rem; }
+  .hero .lead { font-size: 1.02rem; }
+  .hero .btn { gap: 1.5rem; }
+  .editorial-link { font-size: .85rem; color: var(--color-muted); }
+  .hero-cover { margin: 0; max-width: 320px; justify-self: end; }
+  .cover-frame { padding: .65rem; border: 1px solid var(--color-border); background: #111c16; box-shadow: 14px 18px 0 #111c1670; }
+  .cover-frame img { display: block; width: 100%; }
+  .hero-cover figcaption { margin-top: 1.25rem; font: .62rem/1.6 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--color-muted); }
+  .home-section-heading { margin-bottom: 1.8rem; }
+  .home-section-heading h2 { margin-block: .4rem 0; }
+  .start-section { padding-top: 2.5rem; border-top: 1px solid var(--color-border); }
+  .start-section h3 { margin: 0; font-size: 1.2rem; }
+  .archive-section { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border); }
+  .archive-section h2 { margin-top: .4rem; }
+  .archive-links { display: flex; flex-direction: column; justify-content: center; }
+  .archive-links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem .2rem; border-bottom: 1px solid var(--color-border); text-decoration: none; font-size: .95rem; }
+  @media (max-width: 750px) {
+    .hero { grid-template-columns: 1fr; padding-top: .6rem; gap: 2rem; }
+    .hero-cover { justify-self: start; width: 200px; }
+    .hero h1 { font-size: clamp(2.4rem, 9.5vw, 4rem); }
+    .archive-section { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>

@@ -2,83 +2,78 @@ export interface Trait {
     id: string;
     name: string;
     description: string;
-    maxLevel: number;
+    /** Puntos pagados/obtenidos; los costes fijos no son niveles acumulables. */
+    costs: number[];
+    page: number;
+    factionOnly?: boolean;
 }
+const variable = [1, 2, 3];
 
+// Costes cotejados con los iconos de las pp. 30–38 del libro del jugador revisado.
 export const ADVANTAGES: Trait[] = [
-    { id: 'ambidextro', name: 'Ambidextro', description: 'No sufres dificultad por utilizar la mano mala.', maxLevel: 1 },
-    { id: 'amigo_invisible', name: 'Amigo invisible', description: 'Un benefactor desconocido acude en tu ayuda.', maxLevel: 3 },
-    { id: 'amistad_animal', name: 'Amistad animal', description: 'Los animales se sienten cómodos. +1 por punto a tiradas.', maxLevel: 3 },
-    { id: 'atributo_extraordinario', name: 'Atributo Extraordinario', description: 'Desarrollo superior a lo normal, +1 en acciones de un atributo.', maxLevel: 3 },
-    { id: 'belleza', name: 'Belleza', description: 'Atrae la atención, +1 por punto a Seducción y primera impresión.', maxLevel: 3 },
-    { id: 'conduccion_defensiva', name: 'Conducción defensiva', description: '+1 a maniobras defensivas conduciendo.', maxLevel: 3 },
-    { id: 'callejero', name: 'Callejero', description: 'Beneficios (+1 por punto) en Supervivencia Urbana y Callejeo.', maxLevel: 3 },
-    { id: 'conduccion_ofensiva', name: 'Conducción ofensiva', description: '+1 a maniobras ofensivas conduciendo.', maxLevel: 3 },
-    { id: 'calmado', name: 'Calmado', description: 'Beneficios en Combate (Frialdad). +1 por punto.', maxLevel: 3 },
-    { id: 'camaleon_social', name: 'Camaleón social', description: 'Pasar desapercibido en sociedad. +1 por punto en Etiqueta y Vida Social.', maxLevel: 3 },
-    { id: 'contacto', name: 'Contacto', description: 'Aliados de conveniencia. Activación única por capítulo.', maxLevel: 3 },
-    { id: 'corpulento', name: 'Corpulento', description: 'Incrementa Resistencia el doble de lo invertido.', maxLevel: 3 },
-    { id: 'curacion_rapida', name: 'Curación rápida', description: 'Recuperación acelerada ignorando efectos de rangos peores de daño.', maxLevel: 1 },
-    { id: 'entrenamiento_antimutante', name: 'Entrenamiento antimutante', description: 'Ignoras poder mutante potenciado gastando orgullo igual al nivel.', maxLevel: 3 },
-    { id: 'entrenamiento_combate', name: 'Entrenamiento de combate', description: '-1 letalidad C/C, puedes enfrentar a Especialización+1 enemigos.', maxLevel: 1 },
-    { id: 'entrenamiento_combate_avanzado', name: 'Entrenamiento de combate avanzado', description: '+1 Iniciativa, reduce letalidad y no sufres penalización por múltiples.', maxLevel: 1 },
-    { id: 'favores', name: 'Favores', description: 'Devolución de favores de gente influyente.', maxLevel: 3 },
-    { id: 'felino', name: 'Felino', description: '+1 por punto en acciones de Atletismo.', maxLevel: 3 },
-    { id: 'genio', name: 'Genio', description: 'Tirada de Cultura Difícil sin desventaja. Multiplicador de nivel 2 y 3 modificados.', maxLevel: 3 },
-    { id: 'inquietante', name: 'Inquietante', description: 'Formidable para intimidar y sobornar. +1 por punto.', maxLevel: 3 },
-    { id: 'hombre_gris', name: 'Hombre gris', description: 'Pasar desapercibido en infiltración y camuflaje. +1 por punto.', maxLevel: 3 },
-    { id: 'juerguista', name: 'Juerguista', description: 'Resistir cansancio o alcohol. +1 por punto a resistir.', maxLevel: 3 },
-    { id: 'memoria_eidetica', name: 'Memoria eidética', description: 'Recuerdas todo lo que ves, de forma consciente o inconsciente.', maxLevel: 1 },
-    { id: 'punos_de_acero', name: 'Puños de acero', description: 'Reduce la letalidad de tus golpes desarmados en 1.', maxLevel: 1 },
-    { id: 'reflejos_rapidos', name: 'Reflejos rápidos', description: '+2 a iniciativa, +1 a Defensa y reacción.', maxLevel: 1 },
-    { id: 'reputacion', name: 'Reputación', description: '+1 por punto cuando tu palabra es importante.', maxLevel: 3 },
-    { id: 'resistencia_bioenergetica', name: 'Resistencia bioenergética', description: 'Aumenta tu BioTolerancia tantos puntos como inviertas.', maxLevel: 3 },
-    { id: 'sexto_sentido', name: 'Sexto sentido', description: 'Presientes el peligro de forma sobrenatural.', maxLevel: 1 },
-    { id: 'suerte', name: 'Suerte', description: 'Repetir tiradas por capítulo tantas veces como puntos invertidos.', maxLevel: 3 },
-
-    // Additional perks seen on Faction lists but not explicitly described above:
-    { id: 'dotado', name: 'Dotado', description: 'Ventaja innata de Agente Libre.', maxLevel: 1 },
-    { id: 'antiguo_aliado', name: 'Antiguo aliado', description: 'Aliado del pasado a tu disposición.', maxLevel: 3 },
-    { id: 'inmunidad', name: 'Inmunidad', description: 'Cobertura legal o de agencia protectora.', maxLevel: 3 },
-    { id: 'encanto', name: 'Encanto', description: 'Facilidad de trato.', maxLevel: 3 },
-    { id: 'rango', name: 'Rango', description: 'Posición jerárquica.', maxLevel: 3 },
-    { id: 'apoyo_tactico', name: 'Apoyo táctico', description: 'Recursos desplegables.', maxLevel: 3 },
-    { id: 'liderazgo', name: 'Liderazgo', description: 'Capacidad de comandar operativos bajos tu mando.', maxLevel: 3 },
-    { id: 'linguista', name: 'Lingüista', description: 'Hablas multitud de idiomas.', maxLevel: 3 },
-    { id: 'recursos', name: 'Recursos', description: 'Fondos monetarios amplios.', maxLevel: 3 },
-    { id: 'ventaja_tactica', name: 'Ventaja táctica', description: 'Beneficio de inteligencia militar.', maxLevel: 3 },
-    { id: 'supervivencia_perk', name: 'Supervivencia (Ventaja)', description: 'Veterano superviviente.', maxLevel: 3 }
+    { id: 'ambidextro', name: 'Ambidextro', description: 'Elimina la penalización por utilizar la mano no dominante.', costs: [1], page: 30 },
+    { id: 'amigo_invisible', name: 'Amigo invisible', description: 'Un benefactor desconocido puede ayudarte; el AJ resuelve su activación y alcance.', costs: variable, page: 30 },
+    { id: 'amistad_animal', name: 'Amistad animal', description: 'Favorece el trato con animales: modificador de puntos invertidos +1 en las tiradas aplicables.', costs: variable, page: 31 },
+    { id: 'atributo_extraordinario', name: 'Atributo extraordinario', description: '+1 a las acciones de un atributo primario distinto de Mutación. Indica el atributo en las notas; no aumenta su puntuación.', costs: [3], page: 31 },
+    { id: 'belleza', name: 'Belleza', description: 'Puntos invertidos +1 cuando importan la primera impresión o la seducción.', costs: variable, page: 31 },
+    { id: 'callejero', name: 'Callejero', description: 'Puntos invertidos +1 en Supervivencia (Urbano) y Picaresca (Callejeo).', costs: variable, page: 31 },
+    { id: 'calmado', name: 'Calmado', description: 'Puntos invertidos +1 en Combate (Frialdad).', costs: variable, page: 31 },
+    { id: 'camaleon_social', name: 'Camaleón social', description: 'Puntos invertidos +1 en Influencia (Etiqueta y Posición Social).', costs: variable, page: 31 },
+    { id: 'conduccion_defensiva', name: 'Conducción defensiva', description: '+1 a las maniobras defensivas y contramaniobras de conducción.', costs: [2], page: 31 },
+    { id: 'conduccion_ofensiva', name: 'Conducción ofensiva', description: '+1 a las maniobras ofensivas de conducción.', costs: [2], page: 31 },
+    { id: 'contacto', name: 'Contacto', description: 'Un contacto por punto, cada uno de coste 1. Identifica a cada persona y su ayuda en las notas; la activación es independiente.', costs: variable, page: 32 },
+    { id: 'corpulento', name: 'Corpulento', description: '+2 de Resistencia por punto invertido.', costs: variable, page: 32 },
+    { id: 'curacion_rapida', name: 'Curación rápida', description: 'La recuperación aplica las condiciones de cada estado de salud alcanzado, en lugar de mantener las del peor estado sufrido.', costs: [3], page: 32 },
+    { id: 'entrenamiento_antimutante', name: 'Entrenamiento antimutante', description: 'Permite oponerse conscientemente a poderes mutantes y gastar Orgullo frente a su potenciación según el nivel de esta ventaja.', costs: variable, page: 32 },
+    { id: 'entrenamiento_combate', name: 'Entrenamiento de combate', description: 'Reduce en 1 la Letalidad de ataques desarmados y cuerpo a cuerpo; mejora la capacidad de combatir contra varios enemigos.', costs: [1], page: 32 },
+    { id: 'entrenamiento_combate_avanzado', name: 'Entrenamiento de combate avanzado', description: 'Requiere Entrenamiento de combate. Otorga +1 a Iniciativa y reduce la Letalidad cuerpo a cuerpo según la especialización de Combate aplicable.', costs: [2], page: 32 },
+    { id: 'favores', name: 'Favores', description: 'Dispones de tantos favores como puntos invertidos; concreta con el AJ quién puede devolvértelos.', costs: variable, page: 33 },
+    { id: 'felino', name: 'Felino', description: 'Modificador igual a los puntos invertidos en las acciones de Atléticas.', costs: variable, page: 33 },
+    { id: 'genio', name: 'Genio', description: 'Mejora Cultura y amplía el límite de especializaciones a nivel 2 dentro de las habilidades elegidas. Selecciona una habilidad básica por punto.', costs: variable, page: 33 },
+    { id: 'hombre_gris', name: 'Hombre gris', description: 'Puntos invertidos +1 en Infiltración (Camuflaje, Seguir y Sigilo).', costs: variable, page: 33 },
+    { id: 'inquietante', name: 'Inquietante', description: 'Puntos invertidos +1 en Intimidar, Interrogatorio y Sobornar.', costs: variable, page: 33 },
+    { id: 'juerguista', name: 'Juerguista', description: 'Puntos invertidos +1 para Aguante frente a excesos o fatiga y para las acciones sociales pertinentes.', costs: variable, page: 33 },
+    { id: 'liderazgo', name: 'Liderazgo', description: 'Permite obtener Puntos de Táctica con Combate (Táctica) e Inteligencia, añadiendo los puntos invertidos.', costs: variable, page: 33 },
+    { id: 'memoria_eidetica', name: 'Memoria eidética', description: 'Recuerdas lo presenciado directamente; los recuerdos indirectos requieren la tirada indicada en el manual.', costs: [2], page: 34 },
+    { id: 'punos_de_acero', name: 'Puños de acero', description: 'Reduce en 1 la Letalidad de los ataques desarmados.', costs: [2], page: 34 },
+    { id: 'rango', name: 'Rango', description: 'Suboficial (1) u oficial (2–3) dentro de una organización concreta. Indica la organización y el rango en tus datos.', costs: variable, page: 34 },
+    { id: 'recursos', name: 'Recursos', description: 'Una activación por capítulo puede proporcionar un objeto o información necesaria.', costs: variable, page: 34 },
+    { id: 'reflejos_rapidos', name: 'Reflejos rápidos', description: '+2 a Iniciativa, +1 a Defensa y +1 a acciones donde la velocidad de reacción sea determinante.', costs: [2], page: 34 },
+    { id: 'reputacion', name: 'Reputación', description: 'Puntos invertidos +1 cuando tu buena fama hace importante tu palabra.', costs: variable, page: 34 },
+    { id: 'resistencia_bioenergetica', name: 'Resistencia bioenergética', description: 'Aumenta la BioTolerancia en tantos puntos como inviertas. Solo tiene efecto en mutantes.', costs: variable, page: 34 },
+    { id: 'sexto_sentido', name: 'Sexto sentido', description: 'El AJ puede realizar una tirada para advertirte de un peligro inadvertido.', costs: [2], page: 34 },
+    { id: 'suerte', name: 'Suerte', description: 'Puedes repetir tiradas por capítulo tantas veces como puntos inviertas, siguiendo los límites del manual.', costs: variable, page: 34 }
 ];
 
 export const DISADVANTAGES: Trait[] = [
-    { id: 'adiccion', name: 'Adicción', description: 'Dependencia a sustancia. Mono incrementa dificultad.', maxLevel: 3 },
-    { id: 'amnesia', name: 'Amnesia', description: 'Parte de tu vida es una incógnita. AJ añade desventajas ocultas.', maxLevel: 3 },
-    { id: 'antipatia_animal', name: 'Antipatía animal', description: 'Los animales se sienten amenazados y atacarán si pueden. -1 por punto.', maxLevel: 3 },
-    { id: 'atributo_debil', name: 'Atributo débil', description: 'Tara que disminuye efectividad. -1 en acciones del atributo.', maxLevel: 1 },
-    { id: 'cobardia', name: 'Cobardía', description: 'El peligro crea estrés. Tirada de Voluntad o -1/incremento de dificultad.', maxLevel: 3 },
-    { id: 'codicia', name: 'Codicia', description: 'Interés por recompensas jugosas. Tirada de Voluntad requerida.', maxLevel: 3 },
-    { id: 'codigo', name: 'Código', description: 'Regido por un fuerte código ético, moral o religioso.', maxLevel: 3 },
-    { id: 'curiosidad', name: 'Curiosidad', description: 'Tratas de descubrir secretos a toda costa. Modificador negativo si no puedes.', maxLevel: 3 },
-    { id: 'deuda', name: 'Deuda', description: 'Favores debidos. Pueden suponer retrasos o peligro para la vida.', maxLevel: 3 },
-    { id: 'doble', name: 'Doble', description: 'Alguien se parece a ti y te causa problemas operativos.', maxLevel: 3 },
-    { id: 'fantasma', name: 'Fantasma', description: 'Exageras logros. Penalizadores al interactuar al ser descubierto.', maxLevel: 3 },
-    { id: 'enemigo', name: 'Enemigo', description: 'Alguien te guarda rencor y tratará de perjudicarte activamente.', maxLevel: 3 },
-    { id: 'fealdad', name: 'Fealdad', description: 'Penalizador igual a puntos en Influecia por ser muy poco agraciado.', maxLevel: 3 },
-    { id: 'fobia', name: 'Fobia', description: 'Miedo irracional. Penalizador igual a puntos obtenidos en presencia.', maxLevel: 3 },
-    { id: 'mala_reputacion', name: 'Mala reputación', description: 'Reputación que marca interacciones negativamente.', maxLevel: 3 },
-    { id: 'mala_suerte', name: 'Mala suerte', description: 'El AJ puede obligarte a repetir tiradas quedándose con el peor resultado.', maxLevel: 3 },
-    { id: 'marca_distintiva', name: 'Marca distintiva', description: 'Dejas un rastro evidente tras cometer actos delictivos o encargos.', maxLevel: 3 },
-    { id: 'marioneta', name: 'Marioneta', description: 'Alguien controla tu vida (chantaje, fanatismo).', maxLevel: 3 },
-    { id: 'pesadilla', name: 'Pesadillas', description: 'Pasado atormentado. Si fallas Voluntad diaria sufres -1 a todo.', maxLevel: 1 },
-    { id: 'sueno_profundo', name: 'Sueño profundo', description: 'Marmota. -2 al intento de ser despertado.', maxLevel: 2 },
-
-    // Additional flaws seen on Faction lists but not explicitly described:
-    { id: 'protegidos', name: 'Protegidos', description: 'Personas inocentes a las que debes cuidar.', maxLevel: 3 },
-    { id: 'deber', name: 'Deber', description: 'Obligaciones ineludibles para con tu facción.', maxLevel: 3 },
-    { id: 'animosidad_mutantes', name: 'Animosidad (mutantes)', description: 'Odio mutuo con raza mutante.', maxLevel: 3 },
-    { id: 'animosidad_prometheus', name: 'Animosidad (Prometheus)', description: 'Odio mutuo con agentes Prometheus.', maxLevel: 3 },
-    { id: 'animosidad_servicio_m', name: 'Animosidad (Servicio M)', description: 'Odio mutuo con el Servicio M.', maxLevel: 3 },
-    { id: 'sadismo', name: 'Sadismo', description: 'Disfrute del sufrimiento ajeno.', maxLevel: 3 },
-    { id: 'trauma', name: 'Trauma', description: 'Trastorno por estrés post-traumático severo.', maxLevel: 3 },
-    { id: 'fanatismo', name: 'Fanatismo', description: 'Ceguera ideológica absoluta.', maxLevel: 3 }
+    { id: 'adiccion', name: 'Adicción', description: 'Aporta 1 punto por una sustancia legal o 3 por una ilegal. Concreta la dependencia con el AJ.', costs: [1, 3], page: 35 },
+    { id: 'amnesia', name: 'Amnesia', description: 'El AJ determina desventajas de Historial desconocidas por el personaje por el valor adquirido.', costs: variable, page: 35 },
+    { id: 'antipatia_animal', name: 'Antipatía animal', description: 'Penalizador de puntos obtenidos +1 en las tiradas relacionadas con animales.', costs: variable, page: 35 },
+    { id: 'atributo_debil', name: 'Atributo débil', description: '−1 a las acciones de un atributo primario. Indica cuál en las notas; no reduce su puntuación.', costs: [3], page: 35 },
+    { id: 'cobardia', name: 'Cobardía', description: 'El peligro exige una tirada de Voluntad; la dificultad y las consecuencias dependen del nivel adquirido.', costs: variable, page: 36 },
+    { id: 'codicia', name: 'Codicia', description: 'Debes resistir con Voluntad la tentación de una recompensa económica.', costs: variable, page: 36 },
+    { id: 'codigo', name: 'Código', description: 'Un código estricto condiciona tus actos. Romperlo impone −1 a las acciones durante el resto del día.', costs: [1], page: 36 },
+    { id: 'curiosidad', name: 'Curiosidad', description: 'Resistir el deseo de desvelar un secreto requiere Voluntad y puede penalizar las demás acciones.', costs: variable, page: 36 },
+    { id: 'deber', name: 'Deber', description: 'Actuar contra tu facción exige una tirada de Voluntad y acarrea las consecuencias descritas en el manual.', costs: variable, page: 36 },
+    { id: 'deuda', name: 'Deuda', description: 'Debes favores; su gravedad depende de los puntos obtenidos y puede complicar una misión.', costs: variable, page: 37 },
+    { id: 'doble', name: 'Doble', description: 'Alguien parecido a ti provoca confusiones y perjudica tus relaciones cuando se activa esta desventaja.', costs: [1], page: 37 },
+    { id: 'enemigo', name: 'Enemigo', description: 'El AJ puede introducir a una persona que guarda rencor por tu pasado. Su identidad comienza siendo desconocida.', costs: [1], page: 37 },
+    { id: 'enemigo_servicio_m', name: 'Enemigo (Servicio M)', description: 'La amenaza procede de los Servicios M; se aplica la desventaja Enemigo.', costs: [1], page: 37, factionOnly: true },
+    { id: 'enemigo_mutantes', name: 'Enemigo (Mutantes)', description: 'La amenaza está vinculada a mutantes; se aplica la desventaja Enemigo.', costs: [1], page: 37, factionOnly: true },
+    { id: 'enemigo_prometheus', name: 'Enemigo (Prometheus)', description: 'La amenaza procede de Prometheus; se aplica la desventaja Enemigo.', costs: [1], page: 37, factionOnly: true },
+    { id: 'fantasma', name: 'Fantasma', description: 'Exagerar tus logros perjudica tus intentos de Convencer y Charlatanería cuando te conocen o te descubren.', costs: variable, page: 37 },
+    { id: 'fealdad', name: 'Fealdad', description: 'Penalizador igual a los puntos obtenidos en Seducir y en las situaciones sociales que determine el AJ.', costs: variable, page: 37 },
+    { id: 'fobia', name: 'Fobia', description: 'La fuente de tu miedo penaliza las tiradas relacionadas con ella en tantos puntos como obtienes.', costs: variable, page: 38 },
+    { id: 'mala_reputacion', name: 'Mala reputación', description: 'Tu fama perjudica determinadas relaciones; acuerda su naturaleza con el AJ.', costs: variable, page: 38 },
+    { id: 'mala_suerte', name: 'Mala suerte', description: 'El AJ puede hacerte repetir tiradas y conservar el peor resultado, con los límites de la desventaja.', costs: variable, page: 38 },
+    { id: 'marca_distintiva', name: 'Marca distintiva', description: 'Una marca personal te delata. La frecuencia de activación depende de los puntos obtenidos.', costs: variable, page: 38 },
+    { id: 'marioneta', name: 'Marioneta', description: 'Otra persona puede ejercer control sobre tu vida mediante chantaje u otro vínculo acordado con el AJ.', costs: variable, page: 38 },
+    { id: 'pesadilla', name: 'Pesadillas', description: 'Una tirada diaria de Voluntad Fácil determina si las pesadillas te imponen −1 a las acciones ese día.', costs: [2], page: 38 },
+    { id: 'sueno_profundo', name: 'Sueño profundo', description: '−2 a las tiradas para despertarte mientras duermes.', costs: [1], page: 38 }
 ];
+
+export const traitById = (id: string, disadvantage = false) =>
+    (disadvantage ? DISADVANTAGES : ADVANTAGES).find(trait => trait.id === id);
+export const traitName = (id: string, disadvantage = false) => traitById(id, disadvantage)?.name ?? id;
+export const factionTraits = (names: string[], disadvantage = false) =>
+    (disadvantage ? DISADVANTAGES : ADVANTAGES).filter(trait => names.includes(trait.name));

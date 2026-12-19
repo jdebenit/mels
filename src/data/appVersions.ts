@@ -1,4 +1,1 @@
-
-export const APP_VERSIONS = {
-    WIZARD: 'Alpha 0.3.0'
-};
+export const APP_VERSIONS = { WIZARD: '1.0.0' };

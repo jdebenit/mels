@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sitePath } from '../components/site/collections';
+---
+<Layout title="Página no encontrada" description="La página que buscas no está disponible. Regresa al archivo de MUTANT3S Fifth Protocol para encontrar el dossier o recurso que necesitas." noindex canonicalPath="/404.html">
+  <section class="error-page">
+    <p class="eyebrow">Archivo / 404</p>
+    <h1>Este dossier no está aquí</h1>
+    <p class="lead">El enlace puede haber cambiado o la dirección estar incompleta. Puedes continuar desde la portada o consultar los recursos del juego.</p>
+    <div class="button-row">
+      <a class="btn" href={sitePath('/')}>Volver al inicio</a>
+      <a class="btn btn-secondary" href={sitePath('/recursos/')}>Ver recursos</a>
+    </div>
+  </section>
+</Layout>

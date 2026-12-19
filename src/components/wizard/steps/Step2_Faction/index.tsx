@@ -12,7 +12,7 @@ interface StepProps {
 export const Step2_Faction: React.FC<StepProps> = ({ data, onChange }) => {
 
     const handleSelectFaction = (factionId: string) => {
-        onChange({ faction: factionId });
+        if (factionId !== data.faction) onChange({ faction: factionId, factionAdvantages: {}, factionDisadvantages: {} });
     };
 
     const selectedFaction = FACTIONS.find(f => f.id === data.faction);
@@ -22,7 +22,7 @@ export const Step2_Faction: React.FC<StepProps> = ({ data, onChange }) => {
             <div className="step-faction-header">
                 <h3>ELECCIÓN DE FACCIÓN</h3>
                 <p className="opacity-80 text-sm mb-4">
-                    La pertenencia a una facción representa el tipo de entrenamiento que ha recibido el operativo antes de comenzar a vivir sus aventuras. Selecciona tu lealtad.
+                    La pertenencia a una facción representa el tipo de entrenamiento que ha recibido el operativo antes de comenzar a vivir sus aventuras. Selecciona tu lealtad. Al cambiar de facción se reinician sus ventajas y desventajas; los rasgos generales se conservan.
                 </p>
             </div>
 
@@ -32,6 +32,7 @@ export const Step2_Faction: React.FC<StepProps> = ({ data, onChange }) => {
                         {FACTIONS.map(faction => (
                             <button
                                 key={faction.id}
+                                aria-pressed={data.faction === faction.id}
                                 className={`faction-btn ${data.faction === faction.id ? 'active' : ''}`}
                                 onClick={() => handleSelectFaction(faction.id)}
                             >
@@ -68,7 +69,7 @@ export const Step2_Faction: React.FC<StepProps> = ({ data, onChange }) => {
                             </div>
 
                             <p className="traits-info-note mt-6 text-xs opacity-60">
-                                <em>*Nota: Podrás adquirir una ventana gratuitamente a nivel 1 en pasos posteriores. Podrás ampliar hasta un máximo de 3 niveles compensando su coste con desventajas.</em>
+                                <em>*Nota: Podrás adquirir una ventaja con un punto gratuito en pasos posteriores. Puedes ampliar hasta 3 puntos de ventajas de facción compensando el exceso con sus desventajas. Los 3 puntos de ventajas generales son independientes.</em>
                             </p>
                         </div>
                     </WizardSection>

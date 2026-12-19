@@ -1,4 +1,4 @@
-import React, { type InputHTMLAttributes } from 'react';
+import React, { useId, type InputHTMLAttributes } from 'react';
 import './WizardForms.css';
 
 interface WizardRangeProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -16,15 +16,19 @@ export const WizardRange: React.FC<WizardRangeProps> = ({
     max = 8,
     onChangeValue,
     className = '',
+    id,
     ...props
 }) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
     return (
         <div className={`wizard-range-container ${className}`}>
             <div className="wizard-range-header">
-                <label className="wizard-range-label">&gt; {label}</label>
+                <label htmlFor={inputId} className="wizard-range-label">&gt; {label}</label>
                 <span className="wizard-range-value">{value}</span>
             </div>
             <input
+                id={inputId}
                 type="range"
                 className="wizard-range-input"
                 value={value}

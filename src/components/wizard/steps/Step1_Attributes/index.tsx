@@ -1,5 +1,5 @@
 import React from 'react';
-import { type CharacterState } from '../../../../data/wizardConfig';
+import { CREATION_GRADES, type CharacterState } from '../../../../data/wizardConfig';
 import { useCharacterCalculations } from '../../../../hooks/wizard/useCharacterCalculations';
 import { WizardSection } from '../../shared/layout/WizardSection';
 import { WizardRange } from '../../shared/forms/WizardRange';
@@ -18,6 +18,7 @@ export const Step1_Attributes: React.FC<StepProps> = ({ data, onChange }) => {
 
     const handleAttributeChange = (key: keyof typeof attributes, value: number) => {
         onChange({
+            ...(key === 'mutacion' && value === 0 ? { fractals: { principal: null, levels: {} } } : {}),
             attributes: {
                 ...attributes,
                 [key]: value
@@ -30,13 +31,24 @@ export const Step1_Attributes: React.FC<StepProps> = ({ data, onChange }) => {
             <div className="attributes-header">
                 <h3>ATRIBUTOS PRIMARIOS</h3>
                 <p className="opacity-80 mb-4 text-sm">
-                    Dispondrás de 48 puntos de creación. Puedes aumentar el valor hasta un máximo de 8. Mutación es una excepción, su valor máximo es 5 y sólo es aplicable a mutantes.
+                    El grado de campaña que acuerdes con el AJ determina tus puntos: {points.max} en {calc.grade.name}. Puedes aumentar el valor hasta un máximo de 8. Mutación es una excepción, su valor máximo es 5 y sólo es aplicable a mutantes.
                 </p>
+                <div className="wizard-field">
+                    <label htmlFor="creation-grade">Grado Inicial de la campaña</label>
+                    <select id="creation-grade" className="wizard-select" value={data.grade}
+                        onChange={event => onChange({ grade: event.target.value as CharacterState['grade'] })}>
+                        {CREATION_GRADES.map(grade => <option key={grade.id} value={grade.id}>
+                            {grade.name}: {grade.attributes} puntos de atributos / {grade.specializations} de especialización
+                        </option>)}
+                    </select>
+                </div>
                 <div className={`points-counter ${!points.isValid ? 'error' : ''}`}>
                     PUNTOS DISPONIBLES: <strong>{points.remaining}</strong> / {points.max}
                 </div>
             </div>
 
+            {points.errors.map(error => <p role="alert" key={error}>{error}</p>)}
+            <p>Coste por valor: 0→0, 1→2, 2→3, 3→4, 4→5, 5→6, 6→8, 7→10, 8→13. Mutación cuesta 2 puntos por nivel.</p>
             <div className="attributes-grid">
                 <WizardSection title="Físicos y Mentales">
                     <WizardRange
@@ -99,9 +111,9 @@ export const Step1_Attributes: React.FC<StepProps> = ({ data, onChange }) => {
                         <span className="stat-value">{calc.secondaryAttributes.defensa}</span>
                     </div>
                     <div className="stat-box">
-                        <span className="stat-label">LETALIDAD</span>
+                        <span className="stat-label">LETALIDAD BÁSICA</span>
                         <span className="stat-value">
-                            {calc.secondaryAttributes.letalidad > 0 ? '+' : ''}{calc.secondaryAttributes.letalidad}
+                            {calc.secondaryAttributes.letalidad}
                         </span>
                     </div>
                     <div className="stat-box">
@@ -115,6 +127,10 @@ export const Step1_Attributes: React.FC<StepProps> = ({ data, onChange }) => {
                         </div>
                     )}
                 </div>
+                <p>Los valores incluyen las ventajas adquiridas que afectan a estos atributos.
+                    La Letalidad básica depende de Fuerza: desarmado queda en {calc.secondaryAttributes.letalidadDesarmado};
+                    el modificador de armas C/C queda en {calc.secondaryAttributes.letalidadArmasCC}, antes del arma concreta.
+                    Los efectos situacionales se aplican durante la partida.</p>
             </WizardSection>
         </div>
     );

@@ -166,3 +166,11 @@
             transparent 2px,
             transparent 4px);
 }
+.trait-value { min-width: 8rem; max-width: 11rem; }
+.genius-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
+.genius-options label { display: flex; align-items: center; gap: .6rem; padding: .5rem; }
+.trait-info small { color: #a7b3b0; }
+@media (max-width: 600px) {
+  .trait-item { flex-direction: column; align-items: stretch; }
+  .trait-value { width: 100%; max-width: none; }
+}

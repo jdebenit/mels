@@ -4,6 +4,10 @@ import { glob } from 'astro/loaders';
 // Esquema unificado para todos los documentos MD de M.E.L.S.
 const melsSchema = z.object({
     title: z.string(),
+    description: z.string().optional(),
+    order: z.number().optional(),
+    audience: z.string().optional(),
+    updated: z.string().optional(),
     categoria: z.string().optional(),
     tags: z.array(z.string()).optional(),
     clasificacion: z.string().optional(),

@@ -1,209 +1,139 @@
 import { useMemo } from 'react';
-import type { CharacterState, Attributes } from '../../data/wizardConfig';
+import { CREATION_GRADES, type CharacterState } from '../../data/wizardConfig';
+import { ADVANTAGES, DISADVANTAGES, factionTraits, traitName } from '../../data/wizardAdvantages';
+import { FACTIONS } from '../../data/wizardFactions';
+import { FRACTALS } from '../../data/wizardFractals';
+import { SKILL_CATEGORIES } from '../../data/wizardSkills';
 
-const getAttributeCost = (value: number): number => {
-    switch (value) {
-        case 0: return 0;
-        case 1: return 2;
-        case 2: return 3;
-        case 3: return 4;
-        case 4: return 5;
-        case 5: return 6;
-        case 6: return 8;
-        case 7: return 10;
-        case 8: return 13;
-        default: return 0;
+const fractalIds = new Set(Object.keys(FRACTALS));
+const ATTRIBUTE_COSTS = [0, 2, 3, 4, 5, 6, 8, 10, 13];
+export const getAttributeCost = (value: number) => ATTRIBUTE_COSTS[value] ?? Number.POSITIVE_INFINITY;
+export const getMutationCost = (value: number) => Number.isInteger(value) && value >= 0 && value <= 5 ? value * 2 : Number.POSITIVE_INFINITY;
+const sum = (record: Record<string, number>) => Object.values(record).reduce((total, value) => total + value, 0);
+const mergeTraits = (general: Record<string, number>, faction: Record<string, number>) => {
+    const result = { ...general };
+    for (const [id, value] of Object.entries(faction)) result[id] = (result[id] ?? 0) + value;
+    return result;
+};
+
+/** Reglas de creación del libro del jugador revisado: pp. 10–38 y 92–93. */
+export const calculateCharacter = (data: CharacterState) => {
+    const grade = CREATION_GRADES.find(item => item.id === data.grade) ?? CREATION_GRADES[5];
+    const finalAttributes = { ...data.attributes };
+    const { fuerza, destreza, voluntad, percepcion, inteligencia, mutacion } = finalAttributes;
+    const allAdvantages = mergeTraits(data.advantages, data.factionAdvantages);
+    const allDisadvantages = mergeTraits(data.disadvantages, data.factionDisadvantages);
+    const selectedFaction = FACTIONS.find(item => item.id === data.faction);
+    const isMutant = mutacion > 0;
+    const attributeErrors: string[] = [];
+    let totalPointsSpent = 0;
+    for (const [key, value] of Object.entries(finalAttributes)) {
+        const max = key === 'mutacion' ? 5 : 8;
+        if (!Number.isInteger(value) || value < 0 || value > max) attributeErrors.push(`${key}: debe ser un entero entre 0 y ${max}.`);
+        totalPointsSpent += key === 'mutacion' ? getMutationCost(value) : getAttributeCost(value);
     }
-};
+    const remainingAttributePoints = grade.attributes - totalPointsSpent;
+    if (remainingAttributePoints < 0) attributeErrors.push(`Has gastado ${-remainingAttributePoints} puntos de atributos de más.`);
 
-const getMutationCost = (value: number): number => {
-    switch (value) {
-        case 0: return 0;
-        case 1: return 2;
-        case 2: return 4;
-        case 3: return 6;
-        case 4: return 8;
-        case 5: return 10;
-        default: return 0;
-    }
-};
+    const basicLethality = fuerza <= 3 ? 9 - fuerza : fuerza <= 6 ? 5 : 4;
+    const combatTraining = allAdvantages.entrenamiento_combate ? 1 : 0;
+    const advancedTraining = Boolean(allAdvantages.entrenamiento_combate_avanzado);
+    const quickReflexes = allAdvantages.reflejos_rapidos ? 1 : 0;
+    const secondaryAttributes = {
+        bioTolerancia: isMutant ? mutacion + Math.max(0, voluntad - 4) + Math.max(0, fuerza - 4) + (allAdvantages.resistencia_bioenergetica ?? 0) : 0,
+        defensa: (data.specializations.Esquiva ?? 0) + quickReflexes,
+        iniciativa: percepcion + Math.max(0, destreza - 4) + Math.max(0, inteligencia - 4) + quickReflexes * 2 + (advancedTraining ? 1 : 0),
+        letalidad: basicLethality,
+        letalidadDesarmado: basicLethality - combatTraining - (advancedTraining ? (data.specializations.Pelea ?? 0) : 0) - (allAdvantages.punos_de_acero ? 1 : 0),
+        letalidadArmasCC: basicLethality - combatTraining - (advancedTraining ? (data.specializations['Armas C/C'] ?? 0) : 0),
+        orgullo: 3 + Object.values(finalAttributes).reduce((total, value) => total + Math.max(0, value - 4), 0),
+        resistencia: fuerza + Math.max(0, voluntad - 5) + 2 * (allAdvantages.corpulento ?? 0)
+    };
 
-const getLethalityModifier = (fuerza: number): number => {
-    if (fuerza === 0) return +9;
-    if (fuerza === 1) return +8;
-    if (fuerza === 2) return +7;
-    if (fuerza === 3) return +6;
-    if (fuerza >= 4 && fuerza <= 6) return +5;
-    if (fuerza >= 7 && fuerza <= 8) return +4;
-    // Expanded rules from table
-    if (fuerza === 9) return +3;
-    if (fuerza === 10) return +2;
-    if (fuerza > 10) return +1;
-    return 0;
-};
-
-export const useCharacterCalculations = (characterData: CharacterState) => {
-    return useMemo(() => {
-        const finalAttributes: Attributes = { ...characterData.attributes };
-
-        // 1. Costs
-        let totalAttributePointsSpent = 0;
-        let mutationCost = 0;
-
-        Object.entries(finalAttributes).forEach(([key, value]) => {
-            if (key === 'mutacion') {
-                mutationCost = getMutationCost(value as number);
-            } else {
-                totalAttributePointsSpent += getAttributeCost(value as number);
-            }
-        });
-
-        // The text says "Dispondrás de 48 puntos de creación a gastar en los atributos primarios."
-        // "El Atributo Mutación es una excepción ... su coste es diferente". Is Mutacion paid from the 48 points or separate?
-        // Usually it shares the pool in point-buy systems unless specified otherwise. We'll pool them.
-        const totalPointsSpent = totalAttributePointsSpent + mutationCost;
-        const remainingAttributePoints = 48 - totalPointsSpent;
-
-        // 2. Secondary Attributes Calculation
-        const { fuerza, destreza, voluntad, percepcion, inteligencia, mutacion } = finalAttributes;
-
-        // BioTolerancia (only for mutants)
-        // Valor inicial igual al nivel de Mutación +1 por cada nivel por encima de 4 en Voluntad y Fuerza.
-        const baseBioTolerancia = mutacion > 0 ? mutacion + Math.max(0, voluntad - 4) + Math.max(0, fuerza - 4) : 0;
-
-        // Defensa: Valor inicial 0 + nivel de Esquiva.
-        const baseDefensa = 0 + (characterData.specializations['Esquiva'] || 0);
-
-        // Iniciativa: Percepción +1 por cada nivel por encima de 4 en Destreza e Inteligencia.
-        const baseIniciativa = percepcion + Math.max(0, destreza - 4) + Math.max(0, inteligencia - 4);
-
-        // Letalidad Modifier
-        const modLetalidad = getLethalityModifier(fuerza);
-
-        // Puntos de Orgullo: 3 +1 por cada nivel superior a 4 en todos los Atributos Primarios.
-        const primaryAttrs = [fuerza, destreza, voluntad, percepcion, inteligencia, finalAttributes.carisma, mutacion];
-        const extraOrgullo = primaryAttrs.reduce((acc, val) => acc + Math.max(0, val - 4), 0);
-        const baseOrgullo = 3 + extraOrgullo;
-
-        // Resistencia: Fuerza +1 por cada nivel por encima de 5 en Voluntad
-        const baseResistencia = fuerza + Math.max(0, voluntad - 5);
-
-        const secondaryAttributes = {
-            bioTolerancia: baseBioTolerancia,
-            defensa: baseDefensa,
-            iniciativa: baseIniciativa,
-            letalidad: modLetalidad,
-            orgullo: baseOrgullo,
-            resistencia: baseResistencia
-        };
-
-        // Specializations spent
-        let totalSpecPointsSpent = 0;
-        let currentLevel2Count = 0;
-
-        Object.values(characterData.specializations).forEach(lvl => {
-            if (lvl === 1) totalSpecPointsSpent += 1;
-            else if (lvl === 2) {
-                totalSpecPointsSpent += 3;
-                currentLevel2Count += 1;
-            }
-        });
-
-        const remainingSpecPoints = 15 - totalSpecPointsSpent;
-        const maxLevel2Allowed = Math.floor(inteligencia / 3);
-
-        // Advantages & Disadvantages
-        let totalAdvantageLevels = 0;
-        Object.values(characterData.advantages).forEach(lvl => totalAdvantageLevels += lvl);
-
-        let totalDisadvantageLevels = 0;
-        Object.values(characterData.disadvantages).forEach(lvl => totalDisadvantageLevels += lvl);
-
-        const freeAdvantageLevels = 1;
-        const requiredDisadvantageLevels = Math.max(0, totalAdvantageLevels - freeAdvantageLevels);
-        const remainingDisadvantagesNeeded = Math.max(0, requiredDisadvantageLevels - totalDisadvantageLevels);
-
-        const isAdvantagesValid = totalAdvantageLevels <= 3 && totalDisadvantageLevels >= requiredDisadvantageLevels;
-
-        // Fractals
-        const isMutant = finalAttributes.mutacion > 0;
-        let totalFractalPointsSpent = 0;
-        const maxFractalPoints = 4;
-
-        const { principal, opuesto, levels } = characterData.fractals;
-        let fractalErrors: string[] = [];
-        let isFractalsValid = true;
-
-        if (isMutant) {
-            Object.entries(levels).forEach(([fractal, lvl]) => {
-                if (fractal === principal) {
-                    // Principal gets +1 free level, so you only pay for what's above 1
-                    totalFractalPointsSpent += Math.max(0, lvl - 1);
-                } else {
-                    totalFractalPointsSpent += lvl;
-                }
-            });
-
-            const principalLevel = principal ? Math.max(1, levels[principal] || 1) : 0;
-
-            if (!principal) fractalErrors.push("Mutante: Seleccione Fractal Principal.");
-            if (!opuesto) fractalErrors.push("Mutante: Seleccione Fractal Opuesto.");
-            if (principal === opuesto && principal !== null) fractalErrors.push("Principal y Opuesto no pueden ser el mismo.");
-
-            Object.entries(levels).forEach(([fractal, lvl]) => {
-                if (principal && lvl > principalLevel) {
-                    fractalErrors.push(`${fractal.toUpperCase()} supera al Principal (${principalLevel}).`);
-                    isFractalsValid = false;
-                }
-                if (opuesto && fractal === opuesto && lvl > Math.max(0, principalLevel - 1)) {
-                    fractalErrors.push(`El Opuesto (${opuesto.toUpperCase()}) no puede superar ${Math.max(0, principalLevel - 1)}.`);
-                    isFractalsValid = false;
-                }
-            });
-
-            if (totalFractalPointsSpent > maxFractalPoints) {
-                fractalErrors.push("Límite de puntos excedido.");
-                isFractalsValid = false;
-            }
-            if (!principal || !opuesto || principal === opuesto) {
-                isFractalsValid = false;
-            }
+    const specErrors: string[] = [];
+    const knownSkills = new Set(SKILL_CATEGORIES.flatMap(category => category.specializations));
+    let totalSpecPointsSpent = 0;
+    let currentLevel2Count = 0;
+    let outsideGeniusLevel2Count = 0;
+    const genius = allAdvantages.genio ?? 0;
+    const geniusCategories = SKILL_CATEGORIES.filter(category => data.geniusSkills.includes(category.id));
+    const geniusSpecializations = new Set(geniusCategories.flatMap(category => category.specializations));
+    for (const [name, level] of Object.entries(data.specializations)) {
+        if (!knownSkills.has(name) || ![0, 1, 2].includes(level)) specErrors.push(`Especialización no válida: ${name}.`);
+        totalSpecPointsSpent += level === 2 ? 3 : level;
+        if (level === 2) {
+            currentLevel2Count++;
+            if (!geniusSpecializations.has(name)) outsideGeniusLevel2Count++;
         }
+    }
+    const baseLevel2Allowed = Math.floor(inteligencia / 3);
+    const maxLevel2Allowed = genius > 0 ? Math.floor(inteligencia / 2) : baseLevel2Allowed;
+    if (genius > 0 && geniusCategories.length !== genius) specErrors.push(`Genio: elige ${genius} habilidades básicas en Ventajas.`);
+    if (currentLevel2Count > maxLevel2Allowed) specErrors.push(`Solo puedes tener ${maxLevel2Allowed} especializaciones a nivel 2.`);
+    if (genius > 0 && outsideGeniusLevel2Count > baseLevel2Allowed) specErrors.push('Las especializaciones adicionales a nivel 2 de Genio deben pertenecer a sus habilidades elegidas.');
+    const remainingSpecPoints = grade.specializations - totalSpecPointsSpent;
+    if (remainingSpecPoints < 0) specErrors.push(`Has gastado ${-remainingSpecPoints} puntos de especialización de más.`);
 
-        return {
-            finalAttributes,
-            secondaryAttributes,
-            points: {
-                attributes: {
-                    spent: totalPointsSpent,
-                    remaining: remainingAttributePoints,
-                    max: 48,
-                    isValid: remainingAttributePoints >= 0
-                },
-                specializations: {
-                    spent: totalSpecPointsSpent,
-                    remaining: remainingSpecPoints,
-                    max: 15,
-                    currentLevel2Count,
-                    maxLevel2Allowed,
-                    isValid: remainingSpecPoints >= 0 && currentLevel2Count <= maxLevel2Allowed
-                },
-                advantages: {
-                    totalAdvantageLevels,
-                    totalDisadvantageLevels,
-                    requiredDisadvantageLevels,
-                    remainingDisadvantagesNeeded,
-                    max: 3,
-                    isValid: isAdvantagesValid
-                },
-                fractals: {
-                    spent: totalFractalPointsSpent,
-                    remaining: isMutant ? maxFractalPoints - totalFractalPointsSpent : 0,
-                    max: maxFractalPoints,
-                    isValid: isMutant ? isFractalsValid : true,
-                    errors: fractalErrors
-                }
-            }
-        };
-    }, [characterData]);
+    const advantageErrors: string[] = [];
+    const factionErrors: string[] = [];
+    if (!selectedFaction) factionErrors.push('Elige una facción.');
+    const allowedFactionAdvantages = new Set(factionTraits(selectedFaction?.ventajas ?? []).map(item => item.id));
+    const allowedFactionDisadvantages = new Set(factionTraits(selectedFaction?.desventajas ?? [], true).map(item => item.id));
+    for (const [field, allowed] of [[data.factionAdvantages, allowedFactionAdvantages], [data.factionDisadvantages, allowedFactionDisadvantages]] as const) {
+        for (const [id, value] of Object.entries(field)) if (value > 0 && !allowed.has(id)) factionErrors.push(`El rasgo ${id} no pertenece a esta facción.`);
+    }
+    for (const [record, catalogue] of [[allAdvantages, ADVANTAGES], [allDisadvantages, DISADVANTAGES]] as const) {
+        for (const [id, value] of Object.entries(record)) {
+            const trait = catalogue.find(item => item.id === id);
+            if (!trait || (value !== 0 && !trait.costs.includes(value))) advantageErrors.push(`Coste no válido para ${trait?.name ?? id}: ${value}.`);
+        }
+    }
+    if (advancedTraining && !combatTraining) advantageErrors.push('Entrenamiento de combate avanzado requiere Entrenamiento de combate.');
+    if (allAdvantages.resistencia_bioenergetica && !isMutant) advantageErrors.push('Resistencia bioenergética requiere un personaje mutante.');
+    const generalSpent = sum(data.advantages);
+    const generalDisadvantages = sum(data.disadvantages);
+    const generalRemaining = 3 + generalDisadvantages - generalSpent;
+    if (generalRemaining < 0) advantageErrors.push(`Faltan ${-generalRemaining} puntos de desventajas generales para compensar las ventajas.`);
+    const factionSpent = sum(data.factionAdvantages);
+    const factionDisadvantages = sum(data.factionDisadvantages);
+    const factionRequired = Math.max(0, factionSpent - 1);
+    if (factionSpent > 3) factionErrors.push('Las ventajas de facción no pueden superar 3 puntos.');
+    if (factionDisadvantages < factionRequired) factionErrors.push(`Faltan ${factionRequired - factionDisadvantages} puntos de desventajas de facción.`);
+
+    const fractalErrors: string[] = [];
+    const { principal, levels } = data.fractals;
+    const effectiveFractals: Record<string, number> = Object.fromEntries(Object.keys(FRACTALS).map(id => [id, isMutant ? (levels[id] ?? 0) : 0]));
+    if (isMutant && principal && fractalIds.has(principal)) effectiveFractals[principal] = Math.max(1, effectiveFractals[principal]);
+    const principalLevel = principal ? (effectiveFractals[principal] ?? 0) : 0;
+    let totalFractalPointsSpent = 0;
+    if (isMutant) {
+        if (!principal || !fractalIds.has(principal)) fractalErrors.push('Elige un fractal principal.');
+        for (const [id, level] of Object.entries(effectiveFractals)) {
+            if (!Number.isInteger(level) || level < 0 || level > 5) fractalErrors.push(`${FRACTALS[id].name}: el nivel debe estar entre 0 y 5.`);
+            if (id !== principal && level > principalLevel) fractalErrors.push(`${FRACTALS[id].name} no puede superar al fractal principal.`);
+            totalFractalPointsSpent += id === principal ? Math.max(0, level - 1) : level;
+        }
+        if (totalFractalPointsSpent > 4) fractalErrors.push('Solo hay 4 puntos de fractal, además del nivel gratuito del principal.');
+    }
+    const errors = [...attributeErrors, ...factionErrors, ...specErrors, ...advantageErrors, ...fractalErrors];
+    const warnings: string[] = [];
+    if (remainingAttributePoints > 0) warnings.push(`Quedan ${remainingAttributePoints} puntos de atributos.`);
+    if (remainingSpecPoints > 0) warnings.push(`Quedan ${remainingSpecPoints} puntos de especialización.`);
+    if (generalRemaining > 0) warnings.push(`Quedan ${generalRemaining} puntos de ventajas generales.`);
+    if (factionSpent === 0) warnings.push('Aún no has usado el punto gratuito de ventaja de facción.');
+    if (isMutant && totalFractalPointsSpent < 4) warnings.push(`Quedan ${4 - totalFractalPointsSpent} puntos de fractal.`);
+    return {
+        grade, finalAttributes, secondaryAttributes, allAdvantages, allDisadvantages, effectiveFractals,
+        points: {
+            attributes: { spent: totalPointsSpent, remaining: remainingAttributePoints, max: grade.attributes, isValid: attributeErrors.length === 0, errors: attributeErrors },
+            faction: { spent: factionSpent, disadvantages: factionDisadvantages, required: factionRequired, max: 3, isValid: factionErrors.length === 0, errors: factionErrors },
+            specializations: { spent: totalSpecPointsSpent, remaining: remainingSpecPoints, max: grade.specializations, currentLevel2Count, maxLevel2Allowed, baseLevel2Allowed, outsideGeniusLevel2Count, isValid: specErrors.length === 0, errors: specErrors },
+            advantages: { totalAdvantageLevels: generalSpent, totalDisadvantageLevels: generalDisadvantages, remaining: generalRemaining, max: 3, isValid: advantageErrors.length === 0 && factionErrors.length === 0, errors: advantageErrors },
+            fractals: { spent: totalFractalPointsSpent, remaining: isMutant ? 4 - totalFractalPointsSpent : 0, max: 4, isValid: fractalErrors.length === 0, errors: fractalErrors }
+        },
+        validation: { errors, warnings, isValid: errors.length === 0 },
+        traitName
+    };
 };
+export type CharacterCalculations = ReturnType<typeof calculateCharacter>;
+export const useCharacterCalculations = (data: CharacterState) => useMemo(() => calculateCharacter(data), [data]);

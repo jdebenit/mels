@@ -7,5 +7,11 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://www.mutantesenlasombra.es',
   base: '/',
+  output: 'static',
+  trailingSlash: 'always',
+  redirects: {
+    '/historia/tunguska': '/historia/era-m/',
+    '/operaciones/lluvia-negra': '/operaciones/legado/',
+  },
   integrations: [react()]
 });

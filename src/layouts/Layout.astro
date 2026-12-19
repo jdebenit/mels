@@ -1,54 +1,77 @@
 ---
 import "../styles/global.css";
+import Navigation from "../components/Navigation.astro";
+import { sitePath } from "../components/site/collections";
 
 interface Props {
-    title: string;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  canonicalPath?: string;
 }
-
-import Navigation from "../components/Navigation.astro";
-const { title } = Astro.props;
+const {
+  title,
+  description = "MUTANT3S Fifth Protocol, tercera edición de Mutantes en la Sombra. Descubre su universo, conoce las reglas y prepara tus partidas con Suseya Ediciones.",
+  noindex = false,
+  canonicalPath,
+} = Astro.props;
+const site = Astro.site ?? new URL("https://www.mutantesenlasombra.es");
+const pathname = canonicalPath ?? Astro.url.pathname;
+const path = pathname.endsWith("/") || pathname.endsWith(".html") ? pathname : `${pathname}/`;
+const canonical = new URL(path, site);
+const pageTitle = title.includes("MUTANT3S Fifth Protocol") ? title : `${title} | MUTANT3S Fifth Protocol`;
+const socialImage = new URL(sitePath("/Mutant3s-fiht-protocol.png"), site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "MUTANT3S Fifth Protocol",
+  alternateName: "Mutantes en la Sombra",
+  url: site.href,
+  inLanguage: "es",
+  publisher: { "@type": "Organization", name: "Suseya Ediciones", url: "https://suseyaediciones.com/" },
+};
 ---
 
 <!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Top Secret Clearance Required" />
-        <meta name="viewport" content="width=device-width" />
-        <link
-            rel="icon"
-            type="image/png"
-            href={import.meta.env.BASE_URL === "/"
-                ? "/favicon.png"
-                : import.meta.env.BASE_URL + "/favicon.png"}
-        />
-        <meta name="generator" content={Astro.generator} />
-        <title>{title}</title>
-    </head>
-    <body>
-        <Navigation />
-        <div class="crt-overlay"></div>
-        <div class="vignette"></div>
-
-        <main class="container">
-            <slot />
-        </main>
-
-        <!-- Footer / Status Bar -->
-        <footer
-            style="position: fixed; bottom: 0; left: 0; width: 100%; padding: 10px; background: rgba(0,0,0,0.8); border-top: 1px solid var(--color-accent); font-size: 0.8rem; z-index: 100; display: flex; justify-content: space-between;"
-        >
-            <span
-                >STATUS: <span style="color: var(--color-accent)"
-                    >CONNECTED</span
-                ></span
-            >
-            <span
-                >ENCRYPTION: <span style="color: var(--color-secondary)"
-                    >AES-4096</span
-                ></span
-            >
-            <span>IP: <span class="redacted">192.168.0.X</span></span>
-        </footer>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a100d" />
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="64x64" href={sitePath("/favicon-64.png")} />
+    <link rel="sitemap" type="application/xml" href={sitePath("/sitemap.xml")} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MUTANT3S Fifth Protocol" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="MUTANT3S Fifth Protocol" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Navigation />
+    <main id="contenido" class="container" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div>
+        <p class="footer-brand">MUTANT3S <span>Fifth Protocol</span></p>
+        <p>Mutantes en la Sombra · Tercera edición</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <a href={sitePath('/recursos/descargas/')}>Descargas</a>
+        <a href={sitePath('/sistema/bases-del-sistema/')}>Cómo se juega</a>
+        <a href="https://suseyaediciones.com/">Suseya Ediciones ↗</a>
+      </nav>
+    </footer>
+  </body>
 </html>
