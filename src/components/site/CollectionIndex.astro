@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { sections, entryPath, entrySlug, sitePath, sortEntries, type SectionId } from './collections';
+
+interface Props { collection: SectionId; }
+const { collection } = Astro.props;
+const section = sections.find((item) => item.id === collection)!;
+const entries = (await getCollection(collection)).filter((entry) => !entry.data.hidden).sort(sortEntries);
+---
+
+<Layout title={section.heading} description={section.description}>
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol><li><a href={sitePath('/')}>Inicio</a></li><li aria-current="page">{section.title}</li></ol>
+  </nav>
+  <header class="section-heading">
+    <p class="eyebrow">Archivo / {section.title}</p>
+    <h1>{section.heading}</h1>
+    <p class="lead">{section.intro}</p>
+  </header>
+  <div class="entries-grid">
+    {entries.map((entry) => (
+      <a class="entry-card" id={entrySlug(entry.id)} href={sitePath(entryPath(collection, entry.id))}>
+        {collection === 'universo' && entrySlug(entry.id) === 'el-fenomeno-m' && <span id="fenomeno-m" aria-hidden="true"></span>}
+        <span class="eyebrow">{entry.data.audience || entry.data.categoria || section.title}</span>
+        <h2>{entry.data.title}</h2>
+        <p>{entry.data.description || `Consulta el dossier de ${entry.data.title.toLocaleLowerCase('es')} en MUTANT3S Fifth Protocol.`}</p>
+        <span class="card-action">Abrir dossier <span aria-hidden="true">↗</span></span>
+      </a>
+    ))}
+  </div>
+  <aside class="related-strip">
+    <p>¿Es tu primera visita?</p>
+    <a href={sitePath('/universo/premisa/')}>Descubre la propuesta del juego</a>
+    <a href={sitePath('/sistema/bases-del-sistema/')}>Consulta las reglas básicas</a>
+    <a href={sitePath('/recursos/hojas-de-personaje/')}>Prepara tu ficha</a>
+  </aside>
+</Layout>

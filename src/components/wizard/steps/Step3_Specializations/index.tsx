@@ -58,7 +58,7 @@ export const Step3_Specializations: React.FC<StepProps> = ({ data, onChange }) =
                 <h3>HABILIDADES Y ESPECIALIZACIONES</h3>
                 <p className="opacity-80 text-sm mb-4">
                     Las 13 habilidades básicas otorgan 1d20 a la acción.
-                    Las especializaciones añaden +1d20 por cada nivel. Dispone de 15 puntos.
+                    Las especializaciones añaden +1d20 por cada nivel. Dispones de {points.max} puntos en el grado {calc.grade.name}.
                     (Nivel 1 = 1 pt, Nivel 2 = 3 pts totales).
                     Basado en tu Inteligencia ({calc.finalAttributes.inteligencia}), puedes tener hasta {points.maxLevel2Allowed} especializaciones a nivel 2.
                 </p>
@@ -68,16 +68,19 @@ export const Step3_Specializations: React.FC<StepProps> = ({ data, onChange }) =
                 </div>
             </div>
 
+            {points.errors.map(error => <p role="alert" key={error}>{error}</p>)}
             <div className="specs-search-container mb-6">
                 <input
                     type="text"
                     className="wizard-input search-input"
+                    aria-label="Buscar especialización"
                     placeholder="> Buscar especialización..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
 
+            <p>Esta lista recoge las especializaciones habituales. Las adicionales que apruebe tu AJ pueden anotarse en el PDF editable y en las notas de la ficha.</p>
             <div className="specs-grid">
                 {filteredCategories.map(cat => (
                     <WizardSection key={cat.id} title={cat.name} className="skill-category-section">
@@ -99,6 +102,7 @@ export const Step3_Specializations: React.FC<StepProps> = ({ data, onChange }) =
                                         <div className="spec-controls">
                                             <button
                                                 className="spec-btn minus"
+                                                aria-label={`Reducir ${spec}`}
                                                 onClick={() => handleSpecChange(spec, level - 1)}
                                                 disabled={level === 0}
                                             >
@@ -110,6 +114,7 @@ export const Step3_Specializations: React.FC<StepProps> = ({ data, onChange }) =
                                             </div>
                                             <button
                                                 className="spec-btn plus"
+                                                aria-label={`Aumentar ${spec}`}
                                                 onClick={() => handleSpecChange(spec, level + 1)}
                                                 disabled={disableIncrease || (level < 2 && notEnoughPoints)}
                                                 title={isMaxLvl2Reached && level === 1 ? 'Límite de Nivel 2 alcanzado' : ''}

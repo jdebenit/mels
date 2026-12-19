@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Layout from './Layout.astro';
+import { sections, sitePath, type SectionId } from '../components/site/collections';
+
+interface Props {
+  collection: SectionId;
+  entry: CollectionEntry<SectionId>;
+  headings?: MarkdownHeading[];
+}
+const { collection, entry, headings = [] } = Astro.props;
+const section = sections.find((item) => item.id === collection)!;
+const contents = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const description = entry.data.description || `${entry.data.title}. Consulta este dossier del ${section.title.toLocaleLowerCase('es')} de MUTANT3S Fifth Protocol, tercera edición de Mutantes en la Sombra.`;
+---
+
+<Layout title={entry.data.title} description={description} noindex={entry.data.hidden ?? false}>
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href={sitePath('/')}>Inicio</a></li>
+      <li><a href={sitePath(`/${collection}/`)}>{section.title}</a></li>
+      <li aria-current="page">{entry.data.title}</li>
+    </ol>
+  </nav>
+  <div class:list={['article-grid', { 'has-contents': contents.length > 1 }]}>
+    <article class="dossier">
+      <div class="article-meta">
+        <span class="eyebrow">MUTANT3S / {section.title}</span>
+        {entry.data.audience && <span class="audience-label">{entry.data.audience}</span>}
+      </div>
+      <div class="markdown-content"><slot /></div>
+      <slot name="after-content" />
+      <footer class="article-footer">
+        <a href={sitePath(`/${collection}/`)}>← Volver a {section.title.toLocaleLowerCase('es')}</a>
+        <a href="#contenido">Volver arriba ↑</a>
+      </footer>
+    </article>
+    {contents.length > 1 && (
+      <aside class="article-contents" aria-label="Índice del dossier">
+        <p class="eyebrow">En este dossier</p>
+        <ol>
+          {contents.map((heading) => <li class:list={{ 'subheading': heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ol>
+      </aside>
+    )}
+  </div>
+</Layout>

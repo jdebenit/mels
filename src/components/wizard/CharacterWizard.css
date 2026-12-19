@@ -213,3 +213,33 @@
   background: var(--wizard-secondary);
   border-color: var(--wizard-secondary);
 }
+dialog.wizard-overlay { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; box-sizing: border-box; }
+dialog.wizard-overlay::backdrop { background: #050909; }
+.wizard-overlay * { box-sizing: border-box; }
+.wizard-mode-active { overflow: hidden; }
+.wizard-trigger { display: flex; justify-content: center; margin: 1.5rem 0; }
+.wizard-header h2 small { font-size: .75rem; color: #b7c8c0; letter-spacing: 0; }
+.wizard-header-actions .wizard-btn { padding: .55rem .8rem; font-size: .75rem; letter-spacing: .03em; }
+.wizard-steps { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.wizard-steps button { border: 1px solid #53675e; background: #101914; color: #d3ded7; padding: .65rem .8rem; cursor: pointer; }
+.wizard-steps button.active { border-color: #b8d5be; background: #24372c; color: #fff; }
+.wizard-overlay :focus-visible { outline: 3px solid #f1d479; outline-offset: 3px; }
+.wizard-session-note { font-size: .85rem; color: #b2c3b9; }
+.wizard-notice { padding: .8rem; border-left: 3px solid #9ed5aa; background: #14251b; }
+.wizard-error { padding: .8rem; border-left: 3px solid #ff9a8b; background: #351c1a; color: #ffccbf; }
+.wizard-content { min-height: 0; }
+.wizard-content p { line-height: 1.6; }
+.wizard-content select, .wizard-content input, .wizard-content textarea { color-scheme: dark; }
+.wizard-content table { width: 100%; border-collapse: collapse; }
+.wizard-content td, .wizard-content th { padding: .5rem; text-align: left; border-bottom: 1px solid #39483e; }
+.wizard-content textarea { width: 100%; min-height: 8rem; }
+@media (max-width: 600px) {
+  .wizard-header { padding: .65rem; gap: .5rem; }
+  .wizard-header h2 { font-size: 1rem; letter-spacing: .05em; }
+  .wizard-header-actions .wizard-btn, .wizard-close-btn { padding: .5rem; font-size: .7rem; }
+  .wizard-content { padding: .8rem; }
+  .wizard-footer { padding: .6rem; gap: .5rem; }
+  .wizard-footer .wizard-status { width: auto; margin: 0; order: 0; font-size: .75rem; }
+  .wizard-footer .wizard-btn { padding: .6rem; font-size: .75rem; letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .wizard-overlay * { transition: none !important; scroll-behavior: auto !important; } }

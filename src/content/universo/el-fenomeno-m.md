@@ -1,102 +1,54 @@
 ---
 title: "El Fenómeno M"
-categoria: "archivo"
-tags: ["variable m", "bioenergia", "historia"]
-clasificacion: "Nivel 2 - Parcialmente Desclasificado"
+description: "Qué se conoce del Fenómeno M, cómo se relaciona con la bioenergía y qué preguntas siguen abiertas en el manual."
+order: 2
+categoria: "universo"
+tags: ["Fenómeno M", "bioenergía", "fractales"]
+clasificacion: "Guía de ambientación"
+audience: "Jugadores y Árbitro de Juego"
+updated: "2026-12-19"
 ---
 
-# EL FENÓMENO M
+# El Fenómeno M
 
-**Denominación interna:** Variable M  
-**Clasificación:** Nivel 2 – Parcialmente Desclasificado  
-**Archivo cruzado:** Fundación Kaufmann · Heracles · Grupo de Kalinin  
+El **Fenómeno M** reúne las manifestaciones extraordinarias que convierten a determinados individuos en mutantes. El manual describe la bioenergía como una energía presente en los seres vivos que solo algunos pueden manipular conscientemente. Esa capacidad permite influir sobre la mente, la materia, la energía o el espacio y el tiempo.
 
----
+Conocer sus efectos no equivale a comprender su origen. Las organizaciones llevan décadas acumulando observaciones y teorías; siguen sin disponer de una explicación única capaz de resolver todos los casos.
 
-Hay informes anteriores a la bomba.
+## La Era M y la investigación nuclear
 
-Anterior incluso a la electricidad.
+El manual sitúa el comienzo de la **Era M** en Trinity, el 16 de julio de 1945. Las investigaciones posteriores en Hiroshima y Nagasaki relacionaron estadísticamente la exposición nuclear con nacimientos M y dieron origen a Mama Delta.
 
-Registros fragmentarios en monasterios centroeuropeos del siglo XIII.  
-Cartas médicas sin explicación en la Viena de finales del XIX.  
-Anotaciones marginales en expedientes militares durante la Gran Guerra.
+Otros lugares vinculados a pruebas y accidentes nucleares atrajeron después la atención de los Servicios M. También se estudian enclaves con radiación natural elevada o anomalías de otros tipos. Esos datos permiten buscar patrones, pero no establecen una fórmula universal para provocar una manifestación o predecir dónde aparecerá la siguiente.
 
-Durante siglos fueron anomalías aisladas. Casos imposibles que la historia absorbía bajo el peso de la superstición, la fe o el silencio.
+La [cronología](/historia/cronologia/) recoge los principales hitos de esta investigación. Las preguntas abiertas forman parte del escenario y conviene conservarlas cuando se presenta el mundo a nuevos jugadores.
 
-El Fenómeno M no apareció en el siglo XX.
+## Cinco formas de comprender los poderes
 
-El siglo XX lo hizo visible.
+Los **fractales** representan la comprensión que tiene un mutante de sus capacidades. El reglamento distingue cinco:
 
----
+| Fractal | Ámbito |
+| --- | --- |
+| **Alpha** | Energía psíquica y su manipulación. |
+| **Beta** | Cuerpo y objetos materiales. |
+| **Gamma** | Manipulación y control de la energía elemental. |
+| **Delta** | Bioenergía aplicada para dañar el mundo físico o psíquico. |
+| **Epsilon** | Comprensión y manipulación del espacio y del tiempo. |
 
-### DESPERTAR
+Un personaje desarrolla su relación con estos ámbitos y aprende a controlar usos de poder concretos. Los fractales son categorías del sistema: no determinan por sí mismos la personalidad, la ideología o el destino de un mutante.
 
-Tras las detonaciones nucleares y, décadas más tarde, tras Chernóbil, los patrones estadísticos cambiaron. La incidencia aumentó. La activación dejó de ser un suceso extraordinario para convertirse en un riesgo estructural.
+## El coste de utilizar la bioenergía
 
-Los estudios de la **Fundación Kaufmann** (véase archivo *Protocolo Cero, 1945*) demostraron que la radiación no generaba la Variable M, pero sí actuaba como catalizador. Allí donde la exposición alteraba los límites biológicos, algo latente despertaba.
+Los poderes consumen **Bioenergía (BioE)** y someten al organismo a un esfuerzo. La **Biotolerancia (BioT)** expresa su capacidad para soportarlo. Superar esa tolerancia puede causar **Biocontaminación (BioC)**, con consecuencias temporales y, en determinadas circunstancias, permanentes.
 
-Ese algo fue clasificado como **Bioenergía**.
+Esto introduce una decisión central en la mesa: cuánto está dispuesto a arriesgar el personaje para conseguir algo ahora. Forzar una capacidad puede salvar a un compañero y comprometer la salud de quien la utiliza. Dominar un uso mejora su control, pero el manual mantiene límites y costes.
 
-El término surgió en los primeros laboratorios encubiertos de Prometheus, pero también aparece mencionado —con otra terminología— en los documentos recuperados del **Grupo de Kalinin** tras la desmembración de la URSS.
+Las cifras y procedimientos corresponden al [sistema de juego](/sistema/bases-del-sistema/); aquí interesa su efecto sobre la vida de los personajes.
 
-La conclusión era compartida por ambos bloques:  
-la humanidad no estaba evolucionando.  
-Estaba revelando una capa estructural que siempre había estado presente.
+## Un descubrimiento que cambia quién te busca
 
----
+Las manifestaciones pueden pasar desapercibidas o llamar la atención de una organización. Los Servicios M estudian y reclutan; Heracles mantiene redes de protección; Prometheus proporciona recursos y trabajo; la Fundación Kaufmann investiga y compara casos.
 
-### MANIFESTACIÓN
+Cada actor interpreta la información desde sus intereses. Dos expedientes pueden describir el mismo incidente de manera distinta sin que ninguno contenga toda la verdad. Para un personaje, comprender sus capacidades y decidir en quién confiar suelen ser problemas inseparables.
 
-La activación suele producirse bajo presión: trauma físico, estrés prolongado, desequilibrio ambiental. El organismo entra en un estado crítico y, en lugar de colapsar, se reorganiza.
-
-No es un proceso limpio.
-
-En muchos casos termina en muerte celular masiva. En otros, el individuo sobrevive con secuelas neurológicas irreversibles. Y en una fracción mínima, la reorganización cristaliza en capacidad.
-
-Capacidad para alterar materia.  
-Para manipular energía.  
-Para influir en procesos biológicos o cognitivos.  
-
-El alcance depende de la estabilidad interna del portador y de su control sobre la Bioenergía. Los manuales operativos de **Heracles** clasifican estas manifestaciones bajo el sistema fractal desarrollado en la década de 1990, aún en uso en el *Fifth Protocol*.
-
----
-
-### CONTENCIÓN Y CONTROL
-
-Durante la Guerra Fría, el Fenómeno M fue considerado un activo estratégico. El Servicio M soviético, el Bureau Mirage francés y diversas células asiáticas desarrollaron programas paralelos de detección y reclutamiento.
-
-La Fundación Kaufmann optó por una vía distinta: equilibrio.
-
-No explotación indiscriminada.  
-No exposición pública.  
-No supremacía abierta.
-
-El mundo no estaba preparado para asumir que la especie humana poseía una variable interna capaz de alterar el orden físico.
-
-Sigue sin estarlo.
-
----
-
-### SITUACIÓN ACTUAL
-
-En 2025 la Variable M ya no puede tratarse como fenómeno marginal. La proliferación de agencias independientes, corporaciones privadas y estados fragmentados ha roto el monopolio del conocimiento.
-
-Existen mutantes fuera de cualquier red de control.
-
-Existen laboratorios intentando replicar artificialmente la activación.
-
-Existen gobiernos que niegan su existencia mientras financian programas de estudio.
-
-La estabilidad global depende de una premisa frágil: que la revelación total no se produzca de forma simultánea y descontrolada.
-
----
-
-### NOTA FINAL
-
-El Fenómeno M no es una anomalía externa a la humanidad.
-
-Es una posibilidad inscrita en ella.
-
-La cuestión nunca fue si aparecería.
-
-La cuestión es quién sabrá gestionarlo cuando deje de poder ocultarse.
+**Fuente:** *MUTANT3S Fifth Protocol*, edición digital 1.0, pp. 12, 92–97, 168–169 y 183–187.
